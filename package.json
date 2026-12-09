@@ -1,0 +1,41 @@
+{
+  "name": "zoneru-check",
+  "version": "1.0.0",
+  "description": "Zero-dependency CLI & GitHub Action to audit Russian websites for external foreign scripts (152-FZ signals), hosting localization, SPF/DMARC, IPv6, HSTS, and CMS via ZONE RU API.",
+  "main": "index.js",
+  "bin": {
+    "zoneru-check": "./index.js"
+  },
+  "files": [
+    "index.js",
+    "action.yml",
+    "README.md",
+    "LICENSE"
+  ],
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "keywords": [
+    "152-fz",
+    "runet",
+    "russia",
+    "website-audit",
+    "security",
+    "dmarc",
+    "spf",
+    "hsts",
+    "ipv6",
+    "github-action",
+    "cli",
+    "zoneru"
+  ],
+  "homepage": "https://zoneru.ru/api-docs.php",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/addxz342-jpg/zoneru-check.git"
+  },
+  "bugs": {
+    "url": "https://github.com/addxz342-jpg/zoneru-check/issues"
+  },
+  "license": "MIT"
+}

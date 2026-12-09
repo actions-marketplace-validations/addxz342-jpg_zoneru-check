@@ -1,0 +1,64 @@
+name: 'ZONE RU Website & 152-FZ Hygiene Check'
+description: 'Check Russian domains for external scripts (152-FZ signals), RU/foreign hosting, SPF/DMARC, IPv6, HSTS, and CMS via ZONE RU API.'
+author: 'ZONE RU (zoneru.ru)'
+
+branding:
+  icon: 'shield'
+  color: 'blue'
+
+inputs:
+  domain:
+    description: 'Domain or URL to check (e.g. legionsecurity.ru). Comma-separated list supported for multi-domain reports.'
+    required: true
+  api-key:
+    description: 'Optional ZONE RU API key (X-API-Key). Not required for up to 60 free requests/day.'
+    required: false
+    default: ''
+  fail-on-foreign-scripts:
+    description: 'Fail the workflow step if external foreign scripts (152-FZ technical signals) are detected.'
+    required: false
+    default: 'false'
+  fail-on-foreign-hosting:
+    description: 'Fail the workflow step if hosting ASN country is detected and is not RU.'
+    required: false
+    default: 'false'
+  fail-on-no-dmarc:
+    description: 'Fail the workflow step if DMARC DNS record is not detected.'
+    required: false
+    default: 'false'
+  fail-on-no-privacy:
+    description: 'Fail the workflow step if a privacy policy link is not detected on the site.'
+    required: false
+    default: 'false'
+  fail-on-not-found:
+    description: 'Fail the workflow step if the domain is not found in the ZONE RU registry (HTTP 404).'
+    required: false
+    default: 'false'
+
+outputs:
+  found:
+    description: 'Whether the (first) domain was found in the ZONE RU registry (true/false).'
+  foreign-scripts-count:
+    description: 'Number of detected external foreign script markers (152-FZ technical signals).'
+  foreign-scripts:
+    description: 'Comma-separated list of detected external foreign scripts.'
+  host-country:
+    description: 'Detected hosting ASN country code (e.g. RU, DE, US).'
+  host-provider:
+    description: 'Detected hosting provider / ASN name.'
+  cms:
+    description: 'Detected CMS / platform name.'
+  spf-dmarc:
+    description: 'Mail DNS security flags (e.g. SPF+DMARC, SPF, DMARC).'
+  has-ipv6:
+    description: 'Whether IPv6 AAAA record is detected (true/false).'
+  hsts:
+    description: 'Whether HSTS header is enabled (true/false).'
+  catalog-url:
+    description: 'Direct URL to the full website profile on zoneru.ru.'
+  json:
+    description: 'Raw JSON response from ZONE RU API for the (first) checked domain.'
+
+runs:
+  using: 'node24'
+  main: 'index.js'
