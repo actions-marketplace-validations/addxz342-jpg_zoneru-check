@@ -1,5 +1,5 @@
 name: 'ZONE RU Website & 152-FZ Hygiene Check'
-description: 'Check Russian domains for external scripts (152-FZ signals), RU/foreign hosting, SPF/DMARC, IPv6, HSTS, and CMS via ZONE RU API.'
+description: 'Check Russian domains for 152-FZ external scripts, RU hosting, SPF/DMARC, IPv6, HSTS, and CMS via ZONE RU API.'
 author: 'ZONE RU (zoneru.ru)'
 
 branding:
